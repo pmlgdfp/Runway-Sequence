@@ -6,6 +6,14 @@ Fitas eletrónicas para a torre, no EuroScope.
 
 ![Runway Sequence](images/rsq-board.png)
 
+## Instalar e usar, em resumo
+
+1. Descarrega [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true), fecha o EuroScope e abre o instalador. Escolhe a pasta **Plugins** do pacote da tua vACC.
+2. Abre o EuroScope: **OTHER SET** > **Plug-ins...** > **Load** > **Runway-Sequence.dll**. Na mesma janela, passa os teus ecrãs para a lista **Allowed to draw on types**.
+3. A janela aparece no radar. Escreve `.LFRSEQ` e carrega em <kbd>Enter</kbd> para a fechar ou voltar a abrir.
+
+## Introdução
+
 ### O que é
 
 O **Runway Sequence** é um quadro de fitas eletrónicas para a posição de torre. Cada avião e cada viatura tem uma fita, e o quadro mostra num instante quem está no ar, quem está na pista e quem está no chão.

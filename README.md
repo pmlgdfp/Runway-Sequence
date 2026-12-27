@@ -6,6 +6,14 @@ Electronic strips for the tower, in EuroScope.
 
 ![Runway Sequence](images/rsq-board.png)
 
+## Install and use, in short
+
+1. Download [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true), close EuroScope and open the installer. Choose the **Plugins** folder of the package of your vACC.
+2. Open EuroScope: **OTHER SET** > **Plug-ins...** > **Load** > **Runway-Sequence.dll**. In the same window, move your displays to the list **Allowed to draw on types**.
+3. The window appears on the radar. Type `.LFRSEQ` and press <kbd>Enter</kbd> to close it or open it again.
+
+## Introduction
+
 ### What it is
 
 **Runway Sequence** is a board of electronic strips for the tower position. Every aircraft and every vehicle has a strip, and the board shows at a glance who is in the air, who is on the runway and who is on the ground.
