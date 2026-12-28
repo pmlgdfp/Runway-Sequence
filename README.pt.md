@@ -30,7 +30,7 @@ O **Runway Sequence** dá à torre duas listas de fitas eletrónicas, uma ao lad
 - Ver logo quem já tem a autorização e quem ainda não tem.
 - Seguir cada avião do push até à descolagem, e da final até ao stand.
 - Ordenar as chegadas e as partidas, arrastando as fitas.
-- Ver a mesma RWY Sequence que os outros controladores que também tenham o plugin.
+- Ver as mesmas listas que os outros controladores que também tenham o plugin.
 
 ### O que é preciso
 
@@ -172,13 +172,11 @@ Escreve `.LFRVL` para os pores nas chegadas, e outra vez para os tirares. **V** 
 2. Escolhe uma na lista. As ocupadas dizem quem lá está.
 3. **AUTO** volta à escolha automática; **Write...** deixa escrever.
 
-### Muitos aviões
-
-Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço. Se mesmo assim faltarem, aparece no título quantas são (por exemplo `+4`). Clica aí para ver as seguintes.
-
-### Tamanho e sítio
+### Tamanho, sítio e muitos aviões
 
 Arrasta cada lista pela barra do título. Puxa o canto de baixo: para o lado muda o tamanho das fitas nas duas listas, para baixo muda quantas cabem.
+
+Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço. Se mesmo assim faltarem, aparece no título quantas são (por exemplo `+4`). Clica aí para ver as seguintes.
 
 ## Comandos
 
@@ -195,9 +193,22 @@ Arrasta cada lista pela barra do título. Puxa o canto de baixo: para o lado mud
 | `.LFRTIDY` | Arruma as janelas do radar de solo sem taparem o mapa nem umas às outras. |
 | `.LFRAIRPORT XXXX` | Escolhe o aeroporto. |
 
-### Partilhado entre controladores
+## Com mais controladores
 
-Com o plugin em dois ou mais controladores do mesmo aeroporto, o que um muda à mão na **RWY Sequence** aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V** e **L**. Quem se liga mais tarde recebe a lista toda.
+### Quem mexe em quê
+
+Quando há mais do que um controlador do aeroporto com o plugin, cada um só mexe nas suas fitas. As dos outros vês, mas não as arrastas nem lhes escreves.
+
+| Posição | Mexe em |
+|---|---|
+| **GND** | A **DEP Sequence** e o que está por baixo da vermelha. Nunca põe fitas por cima. |
+| **TWR**, com GND ligada | O que está por cima da vermelha. Puxa as partidas para cima e manda as chegadas para baixo. |
+| **TWR**, sem GND | Tudo. |
+| **APP**, **CTR** e outras acima | Tudo, quando não há ninguém abaixo delas. |
+
+Uma posição sem o plugin, ou com as listas fechadas, não conta: nesse caso, a GND também pode tirar as chegadas de cima.
+
+O que um muda à mão nas duas listas aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V** e **L**. Quem se liga mais tarde recebe tudo.
 
 A autorização, a SID, a pista, o squawk e os estados **PUSH**, **TAXI** e **LINE UP** são os do EuroScope: todos os controladores os veem, com ou sem o plugin.
 
@@ -206,6 +217,7 @@ A autorização, a SID, a pista, o squawk e os estados **PUSH**, **TAXI** e **LI
 | Problema | O que fazer |
 |---|---|
 | Uma partida não aparece na DEP Sequence. | Vê se o piloto já mandou o plano de voo e se a origem é o teu aeroporto. Se já tiver **PUSH** ou **TAXI**, está na RWY Sequence. |
+| Não consigo arrastar uma fita. | Passa o rato por cima dela: diz quem a pode mexer. Com a GND e a TWR ligadas, cada uma só mexe nas suas. Para mexeres em tudo só no teu ecrã, escreve `.LFRSYNC`. |
 | Arrastei a fita para a RWY Sequence e ela não passou. | Outro controlador tem o voo assumido. Só ele pode pôr o **PUSH**. |
 | Tirei uma fita e ela não volta. | Volta quando o estado do voo no chão mudar, por exemplo com um **PUSH**. |
 | Continuo a ver a lista antiga, com uma linha amarela. | Tens outra ferramenta desta família numa versão anterior. Instala a versão nova de todas as que usas. |
@@ -226,7 +238,7 @@ Se nada disto resolver, abre um **Issue** na página do projeto (https://github.
 
 ## Código
 
-O código está em [`src`](src). Todas as ferramentas saem do mesmo código: o nome da DLL diz que parte se liga (a tabela está em `mod199.h`).
+O código está em [`src`](src). Todas as ferramentas saem do mesmo código: o nome da DLL diz que parte se liga (a tabela está em `core/parts.h`).
 
 Para compilar: Python 3 com `pip install ziglang`, o ficheiro `EuroScopePlugIn.h` (ficheiros de desenvolvimento de plugins do EuroScope) na pasta `src/inc`, e depois
 

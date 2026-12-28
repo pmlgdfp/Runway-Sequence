@@ -30,7 +30,7 @@ There is also the normal installer, the `.zip` and the single files: see [Instal
 - Seeing at once who already has the clearance and who does not.
 - Following each aircraft from the push until take-off, and from final to the stand.
 - Putting arrivals and departures in order, by dragging the strips.
-- Seeing the same RWY Sequence as the other controllers who also have the plug-in.
+- Seeing the same lists as the other controllers who also have the plug-in.
 
 ### What you need
 
@@ -172,13 +172,11 @@ Type `.LFRVL` to put them on the arrivals, and again to take them out. **V** is 
 2. Choose one from the list. The occupied ones say who is there.
 3. **AUTO** goes back to the automatic choice; **Write...** lets you type it.
 
-### Many aircraft
-
-When the strips at the bottom do not fit, the red one goes up to make room. If some are still missing, the title bar says how many (for example `+4`). Click it to see the next ones.
-
-### Size and place
+### Size, place and many aircraft
 
 Drag each list by its title bar. Pull the bottom corner: sideways it changes the size of the strips in both lists, downwards it changes how many fit.
+
+When the strips at the bottom do not fit, the red one goes up to make room. If some are still missing, the title bar says how many (for example `+4`). Click it to see the next ones.
 
 ## Commands
 
@@ -195,9 +193,22 @@ Drag each list by its title bar. Pull the bottom corner: sideways it changes the
 | `.LFRTIDY` | Arranges the windows of the ground radar so that they do not cover the map or each other. |
 | `.LFRAIRPORT XXXX` | Chooses the airport. |
 
-### Shared between controllers
+## With other controllers
 
-With the plug-in on two or more controllers of the same airport, what one changes by hand in the **RWY Sequence** appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **V** and **L**. Whoever connects later receives the whole list.
+### Who moves what
+
+When more than one controller of the airport has the plug-in, each one moves only its own strips. You see the strips of the others, but you cannot drag them or write on them.
+
+| Position | Moves |
+|---|---|
+| **GND** | The **DEP Sequence** and what is below the red strip. It never puts strips above it. |
+| **TWR**, with GND online | What is above the red strip. It pulls the departures up and sends the arrivals down. |
+| **TWR**, without GND | Everything. |
+| **APP**, **CTR** and others above | Everything, when there is nobody below them. |
+
+A position without the plug-in, or with the lists closed, does not count: in that case, GND can also take the arrivals down.
+
+What one changes by hand in the two lists appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **V** and **L**. Whoever connects later receives everything.
 
 The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **LINE UP** states are the ones of EuroScope: every controller sees them, with or without the plug-in.
 
@@ -206,6 +217,7 @@ The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **
 | Problem | What to do |
 |---|---|
 | A departure does not appear in the DEP Sequence. | Check that the pilot has already sent the flight plan and that the origin is your airport. If it already has **PUSH** or **TAXI**, it is in the RWY Sequence. |
+| I cannot drag a strip. | Move the mouse over it: it says who can move it. With GND and TWR online, each one moves only its own strips. To move everything on your screen only, type `.LFRSYNC`. |
 | I dragged the strip to the RWY Sequence and it did not go. | Another controller has the flight assumed. Only that controller can set **PUSH**. |
 | I removed a strip and it does not come back. | It comes back when the ground state of the flight changes, for example with a **PUSH**. |
 | I still see the old list, with a yellow line. | You have another tool of this family in an older version. Install the new version of all the ones you use. |
@@ -226,7 +238,7 @@ If none of this helps, open an **Issue** on the project page (https://github.com
 
 ## Source code
 
-The code is in [`src`](src). All the tools come from the same code: the name of the DLL tells which part is switched on (the table is in `mod199.h`).
+The code is in [`src`](src). All the tools come from the same code: the name of the DLL tells which part is switched on (the table is in `core/parts.h`).
 
 To build it: Python 3 with `pip install ziglang`, the file `EuroScopePlugIn.h` (EuroScope plug-in development files) in the folder `src/inc`, and then
 
