@@ -2,13 +2,15 @@
 
 Electronic strips for the tower, in EuroScope.
 
-**English** · [Português](README.pt.md) · [Download](download) · [Manual in PDF](manual/Runway-Sequence-Manual-EN.pdf)
+**English** · [Português](README.pt.md) · [Download](https://github.com/pmlgdfp/Runway-Sequence/releases/latest) · [Manual in PDF](manual/Runway-Sequence-Manual-EN.pdf)
+
+![Downloads](https://img.shields.io/github/downloads/pmlgdfp/Runway-Sequence/total?label=downloads)
 
 ![Runway Sequence](images/rsq-board.png)
 
 ## Install and use, in short
 
-1. Download [`Runway-Sequence-Quick.exe`](download/Runway-Sequence-Quick.exe?raw=true), close EuroScope and double-click it. It installs everything by itself.
+1. Download [`Runway-Sequence-Quick.exe`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence-Quick.exe), close EuroScope and double-click it. It installs everything by itself.
 2. Open EuroScope: it is already on.
 3. The window appears on the radar. Type `.LFRSEQ` and press <kbd>Enter</kbd> to close it or open it again.
 
@@ -37,14 +39,14 @@ There is also the normal installer, the `.zip` and the single files: see [Instal
 
 ### What there is to download
 
-Everything is on the project page, in the folder [`download`](download). Choose **one** of these files:
+Everything is on the project page, in [Releases](https://github.com/pmlgdfp/Runway-Sequence/releases/latest). Choose **one** of these files:
 
 | File | What it is for |
 |---|---|
-| [`Runway-Sequence-Quick.exe`](download/Runway-Sequence-Quick.exe?raw=true) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
-| [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true) | Normal. Installer where you choose the folder. |
-| [`Runway-Sequence.zip`](download/Runway-Sequence.zip?raw=true) | The plug-in, this manual and the licences, to copy by hand. |
-| [`Runway-Sequence.dll`](download/Runway-Sequence.dll?raw=true) | Only the plug-in. |
+| [`Runway-Sequence-Quick.exe`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence-Quick.exe) | Quick. Double-click it and it is done: it finds EuroScope, installs the tool and switches it on. Double-click it again to take it out. |
+| [`Runway-Sequence-Setup.exe`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence-Setup.exe) | Normal. Installer where you choose the folder. |
+| [`Runway-Sequence.zip`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence.zip) | The plug-in, this manual and the licences, to copy by hand. |
+| [`Runway-Sequence.dll`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence.dll) | Only the plug-in. |
 
 ### The quick way
 
