@@ -200,6 +200,7 @@ Arrasta o quadro pela barra de cima e puxa o canto de baixo para mudar o tamanho
 | `.LFRSEQ 5 15` | Quantas fitas cabem por cima e por baixo da linha. |
 | `.LFRRWY` | Liga ou desliga o aviso de pista. |
 | `.LFRFINAL 10` | Distância, em NM, a que as chegadas entram sozinhas. Com 0, só entram quando a torre assume. |
+| `.LFRSYNC` | Liga ou desliga a partilha com os outros controladores. |
 | `.LFRTIDY` | Arruma as janelas do radar de solo sem taparem o mapa nem umas às outras. |
 | `.LFRAIRPORT XXXX` | Escolhe o aeroporto. |
 

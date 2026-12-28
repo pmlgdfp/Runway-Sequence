@@ -200,6 +200,7 @@ Drag the board by its title bar and pull the bottom corner to change its size.
 | `.LFRSEQ 5 15` | How many strips fit above and below the line. |
 | `.LFRRWY` | Switches the runway alert on or off. |
 | `.LFRFINAL 10` | Distance, in NM, at which arrivals enter by themselves. With 0, they enter only when the tower assumes them. |
+| `.LFRSYNC` | Switches the sharing with the other controllers on or off. |
 | `.LFRTIDY` | Arranges the windows of the ground radar so that they do not cover the map or each other. |
 | `.LFRAIRPORT XXXX` | Chooses the airport. |
 
