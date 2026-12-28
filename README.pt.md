@@ -8,27 +8,30 @@ Fitas eletrónicas para a torre, no EuroScope.
 
 ## Instalar e usar, em resumo
 
-1. Descarrega [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true), fecha o EuroScope e abre o instalador. Escolhe a pasta **Plugins** do pacote da tua vACC.
-2. Abre o EuroScope: **OTHER SET** > **Plug-ins...** > **Load** > **Runway-Sequence.dll**. Na mesma janela, passa os teus ecrãs para a lista **Allowed to draw on types**.
+1. Descarrega [`Runway-Sequence-Quick.exe`](download/Runway-Sequence-Quick.exe?raw=true), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
+2. Abre o EuroScope: já está ligado.
 3. A janela aparece no radar. Escreve `.LFRSEQ` e carrega em <kbd>Enter</kbd> para a fechar ou voltar a abrir.
+
+Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
 
 ## Introdução
 
 ### O que é
 
-O **Runway Sequence** é um quadro de fitas eletrónicas para a posição de torre. Cada avião e cada viatura tem uma fita, e o quadro mostra num instante quem está no ar, quem está na pista e quem está no chão.
+O **Runway Sequence** é um quadro de fitas eletrónicas para a torre. Cada avião tem uma fita. Em cima estão os que voam, ao meio os que estão na pista e em baixo os que estão no chão.
 
 ### Para que serve
 
-- Saber sempre se a pista está livre (barra amarela) ou ocupada (barra vermelha).
+- Dar a autorização às partidas: todos os aviões no chão com plano de voo aparecem no quadro.
+- Saber sempre se a pista está livre (linha amarela) ou ocupada (linha vermelha).
 - Ordenar as chegadas e as partidas, arrastando as fitas.
-- Ser avisado, com som, se alguém entrar na pista sem lá ter a fita.
+- Ser avisado, com som, se alguém entrar na pista sem autorização.
 - Ver a mesma lista que os outros controladores que também tenham o plugin.
 
 ### O que é preciso
 
 - O EuroScope 3.2 (Windows) com o pacote da tua vACC a funcionar.
-- Uma posição de torre ou de solo. O plugin também funciona ligado como observador, mas aí as fitas só se mexem no teu ecrã.
+- Uma posição de torre ou de solo. Ligado como observador também funciona, mas aí as fitas só se mexem no teu ecrã.
 
 ## Instalar
 
@@ -38,16 +41,26 @@ Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um*
 
 | Ficheiro | Para que serve |
 |---|---|
-| [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true) | Instalador. É a maneira mais fácil. |
+| [`Runway-Sequence-Quick.exe`](download/Runway-Sequence-Quick.exe?raw=true) | Rápido. Dois cliques e fica pronto: encontra o EuroScope, instala e liga. Com mais dois cliques, tira. |
+| [`Runway-Sequence-Setup.exe`](download/Runway-Sequence-Setup.exe?raw=true) | Normal. Instalador em que escolhes a pasta. |
 | [`Runway-Sequence.zip`](download/Runway-Sequence.zip?raw=true) | O plugin, este manual e as licenças, para copiar à mão. |
 | [`Runway-Sequence.dll`](download/Runway-Sequence.dll?raw=true) | Só o plugin. |
 
-### Com o instalador
+### Rápido
 
 1. Fecha o EuroScope.
-2. Abre **Runway-Sequence-Setup.exe**. Se o Windows disser «O Windows protegeu o PC», clica em **Mais informações** e depois em **Executar mesmo assim**: o programa não tem uma assinatura paga.
+2. Dá dois cliques em **Runway-Sequence-Quick.exe** e aceita o pedido de permissão do Windows. Se o Windows disser «O Windows protegeu o PC», clica em **Mais informações** e depois em **Executar mesmo assim**: o programa não tem uma assinatura paga.
+3. Quando disser **Feito**, abre o EuroScope: o **Runway Sequence** já está ligado em todos os perfis do pacote da tua vACC.
+
+> [!TIP]
+> Para tirar, abre outra vez o **Runway-Sequence-Quick.exe** e responde **Sim**. Se a vACC mandar um pacote novo e a ferramenta deixar de aparecer, abre-o também: volta a ligá-la.
+
+### Normal, com o instalador
+
+1. Fecha o EuroScope.
+2. Abre **Runway-Sequence-Setup.exe**.
 3. Escolhe a pasta **Plugins** do pacote da tua vACC, dentro da pasta do EuroScope (por exemplo, `EuroScope\LPPC\Plugins`).
-4. Carrega em **Install** e espera pelo fim.
+4. Carrega em **Install** e espera pelo fim. Depois liga o plugin no EuroScope, como está mais abaixo.
 
 ### À mão
 
@@ -55,6 +68,8 @@ Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um*
 2. Copia **Runway-Sequence.dll** para a pasta **Plugins** do pacote da tua vACC. Não mudes o nome do ficheiro: é o nome que diz ao plugin que parte tem de ligar.
 
 ### Ligar o plugin no EuroScope
+
+Só no modo normal e à mão. O rápido já faz isto.
 
 1. Abre o EuroScope e carrega em **OTHER SET** e depois em **Plug-ins...**
 2. Carrega em **Load** e escolhe **Runway-Sequence.dll**.
@@ -66,9 +81,9 @@ Está tudo na página do projeto, na pasta [`download`](download). Escolhe **um*
 
 ### Atualizar e tirar
 
-**Atualizar:** fecha o EuroScope e instala por cima, ou troca o **Runway-Sequence.dll** pelo novo. As posições das janelas ficam guardadas.
+**Atualizar:** abre o **Runway-Sequence-Quick.exe** da versão nova, ou fecha o EuroScope e instala por cima. As posições das janelas ficam guardadas.
 
-**Tirar:** em **OTHER SET** > **Plug-ins...**, escolhe **Runway Sequence**, carrega em **Unload** e apaga o ficheiro. O EuroScope volta a ficar como estava: nenhum ficheiro dele é mudado.
+**Tirar:** abre o **Runway-Sequence-Quick.exe** outra vez e responde **Sim**. À mão: em **OTHER SET** > **Plug-ins...**, escolhe **Runway Sequence**, carrega em **Unload** e apaga o ficheiro. O EuroScope volta a ficar como estava.
 
 ### Que aeroporto
 
@@ -80,20 +95,20 @@ As fitas servem **uma pista de cada vez**: a que estiver ativa no EuroScope.
 
 ## O quadro
 
-### As três partes
+### As partes do quadro
 
-![O quadro das fitas](images/rsq-board-numbered.png)
+![O quadro das fitas, com um avião na pista](images/rsq-board-numbered.png)
 
 | N.º | O que é |
 |---|---|
-| **1** | **Airborne**: quem está no ar. Chegadas e partidas que já descolaram. |
-| **2** | Uma **fita**. Arrasta-se para mudar de sítio. |
-| **3** | **Stand** da chegada: clica para escolher outra. |
-| **4** | **V** é aproximação visual e **L** é autorizado a aterrar. Ficam verdes quando os ligas. |
-| **5** | Casa livre: clica e escreve uma letra (por exemplo `E`, `W` ou `L`). |
-| **6** | **Runway**: amarela é livre, vermelha é ocupada. As fitas de quem está na pista ficam logo por baixo. |
-| **7** | Fita verde de uma **viatura**. |
-| **8** | **On Ground**: quem está no chão, fora da pista. |
+| **1** | **No ar**: por cima da linha. O que está mais perto da linha é o próximo. |
+| **2** | **V** é aproximação visual e **L** é autorizado a aterrar. Ficam verdes quando os ligas. |
+| **3** | Casa para uma letra tua (por exemplo `E`, `W` ou `L`). |
+| **4** | A **linha da pista**, com o nome dela. Amarela é livre, vermelha é ocupada. |
+| **5** | **Na pista**: a fita fica dentro do vermelho. |
+| **6** | **No chão, já a mexer**: START UP, PUSH, TAXI, e as chegadas que já livraram a pista. |
+| **7** | **No chão, parados**: por hora de saída. |
+| **8** | **CLR**: verde quando a autorização já foi dada. |
 | **9** | Puxa o canto para mudar o tamanho. |
 
 ### O que diz cada fita
@@ -102,85 +117,87 @@ As fitas servem **uma pista de cada vez**: a que estiver ativa no EuroScope.
 
 | N.º | O que é |
 |---|---|
-| **1** | Origem, indicativo e destino. |
-| **2** | Tipo de avião e esteira, squawk e velocidade do plano de voo. |
-| **3** | Níveis: em cima o de agora, com a seta (para cima é partida, para baixo é chegada); em grande o autorizado; em baixo o pedido. |
-| **4** | Partida: pista, stand e QNH. `ST` quer dizer que ainda não tem stand. |
-| **5** | **CLR**, a autorização: clica para a marcar como dada (fica bege). Por baixo, a SID. |
-| **6** | Casas livres, para as letras que quiseres. |
-| **7** | Três pontos da rota, com a hora em cada um. A EOBT está a verde. |
-| **8** | Chegada: pista, stand e QNH. Numa partida fica a cinzento. |
-| **9** | Código do controlador que tem o avião e, por cima, as regras de voo quando não é IFR do princípio ao fim: `V`, `Y` ou `Z`. |
+| **1** | Indicativo, tipo de avião e esteira. |
+| **2** | Destino e stand. Numa chegada é a origem. |
+| **3** | SID e pista. Numa chegada é a STAR. |
+| **4** | Nível pedido e, por baixo, o autorizado. |
+| **5** | Squawk e, por baixo, o QNH. |
+| **6** | Hora de saída e o botão **CLR**. Numa chegada é a hora a que aterra, com **V** e **L**. |
+| **7** | Casa para a letra. |
+
+O que ainda falta aparece a cinzento, com o nome: `ST`, `SID`, `RWY`, `CFL`, `SSR`.
 
 | Cor | Quem é |
 |---|---|
 | Azul | Partida. |
-| Verde-água e bege | Chegada. |
-| Amarelo | Voo local: parte e chega ao mesmo aeroporto. |
-| Verde | Viatura. |
+| Amarelo | Chegada. |
+| Vermelho a piscar | O avião que causou o aviso. |
 
 ## Passo a passo
+
+### Dar a autorização
+
+1. Procura o avião na parte de baixo. Entra sozinho assim que manda o plano de voo.
+2. Clica no que falta: **SID**, **RWY**, **CFL** ou **SSR**. Abre a lista para escolheres.
+3. Lê a autorização ao piloto e clica em **CLR**: fica verde.
+
+### Uma partida, até ao ar
+
+1. Com **START UP**, **PUSH** ou **TAXI**, a fita sobe para junto da pista.
+2. Com **LINE UP** ou **TAKE OFF**, passa para a pista e a linha fica vermelha. Também a podes arrastar para lá.
+3. Quando descola, passa sozinha para cima e a linha volta a amarelo.
+
+### Uma chegada
+
+1. Entra em cima quando a torre assume o voo, ou sozinha a 10 NM na final.
+2. Carrega em **L** quando a autorizas a aterrar.
+3. Ao aterrar, passa sozinha para a pista.
+4. Quando livra a pista, desce para os que estão no chão. Ao parar na stand, sai do quadro.
+
+Se o piloto mandar o plano do voo seguinte, a fita volta a entrar, já como partida.
 
 ### Mudar uma fita de sítio
 
 1. Carrega na fita com o botão esquerdo e arrasta. Uma cópia segue o rato.
-2. Larga-a no sítio novo: noutra posição da lista, na barra **Runway** ou noutra parte do quadro.
+2. Larga-a onde a queres. Fica nesse sítio, e as que estão por cima dela também.
 
 > [!NOTE]
 > Clicar numa fita sem arrastar seleciona o avião. O botão direito tira a fita do quadro.
 
-### Uma partida, do princípio ao fim
-
-1. Quando dás **PUSH** ou **TAXI**, ou quando a torre assume o voo, a fita entra sozinha em **On Ground**.
-2. Deste a autorização? Clica em **CLR**.
-3. Ao alinhar, põe o estado **LINE UP** ou **TAKE OFF** (ou arrasta a fita para a pista). A barra fica vermelha.
-4. Quando o avião descola, a fita passa sozinha para **Airborne** e a barra volta a amarelo.
-
-### Uma chegada
-
-1. A fita entra em **Airborne** quando a torre assume o voo, ou sozinha a 10 NM na final.
-2. Carrega em **L** quando autorizas a aterragem.
-3. Ao aterrar, a fita passa sozinha para a pista.
-4. Quando o avião livra a pista, passa para **On Ground**. Ao parar na stand, sai do quadro.
-
-### Revista da pista com o follow me
-
-![A viatura na pista: a barra fica vermelha](images/rsq-vehicle.png)
-
-1. Botão direito em **Airborne**, em **On Ground** ou na barra da pista.
-2. Escreve o nome da viatura e o que vai fazer, por exemplo `NAVMAN1 follow me`, e carrega em <kbd>Enter</kbd>.
-3. Quando a autorizares a entrar, arrasta a fita dela para a barra **Runway**.
-4. No fim, arrasta-a para **On Ground**, ou tira-a com o botão direito.
-
 ### O aviso de pista
 
-![O aviso: a barra pisca com o indicativo de quem entrou](images/rsq-alert.png)
+![O aviso: a linha pisca com o indicativo de quem entrou](images/rsq-alert.png)
 
-O aviso aparece em dois casos: alguém **entra na pista sem a fita lá**, ou alguém **vai aterrar com a pista ocupada**. A barra pisca, aparece o indicativo e ouve-se um som.
+O aviso aparece em dois casos: alguém **entra na pista sem a fita lá**, ou alguém **aterra com a pista ocupada e sem o L ligado**. A linha pisca, aparece o indicativo e ouve-se um som.
 
-1. Resolve primeiro com o piloto ou com a viatura.
-2. Se a entrada é para ficar, arrasta a fita para a pista: o aviso acaba.
-3. Para calar só o som, clica na barra.
+1. Resolve primeiro com o piloto.
+2. Se a entrada é para ficar, arrasta a fita para a pista: o aviso acaba. Numa chegada, basta carregar em **L**.
+3. Para calar só o som, clica na linha.
 
 > [!WARNING]
 > O aviso é uma ajuda e só vê o que a VATSIM transmite. Olha sempre para o radar de solo e para a pista.
 
 ### Escolher a stand
 
-1. Clica no quadrado da stand (ou em `ST`).
+1. Clica na stand (ou em `ST`).
 2. Escolhe uma na lista. As ocupadas dizem quem lá está.
 3. **AUTO** volta à escolha automática; **Write...** deixa escrever.
 
+### Muitos aviões
+
+Quando não cabem todos, a linha da pista sobe para dar espaço em baixo. Se mesmo assim faltarem, a linha diz quantos (por exemplo `+4`) e a roda do rato anda na lista.
+
 ### Tamanho e sítio
 
-Arrasta o quadro pela barra de cima e puxa o canto de baixo para mudar o tamanho. Com muitas fitas, o quadro encolhe sozinho para não tapar as outras janelas. Se mesmo assim não couberem todas, aparece `+2` (ou outro número) à direita de **On Ground**.
+Arrasta o quadro pela barra de cima e puxa o canto de baixo para mudar o tamanho.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
 | `.LFRSEQ` | Abre ou fecha o quadro. |
-| `.LFRSEQ 90` | Tamanho das fitas, em percentagem (60 a 200). |
+| `.LFRSEQ 90` | Tamanho das fitas, em percentagem (70 a 200). |
+| `.LFRSEQ 5 15` | Quantas fitas cabem por cima e por baixo da linha. |
 | `.LFRRWY` | Liga ou desliga o aviso de pista. |
 | `.LFRFINAL 10` | Distância, em NM, a que as chegadas entram sozinhas. Com 0, só entram quando a torre assume. |
 | `.LFRTIDY` | Arruma as janelas do radar de solo sem taparem o mapa nem umas às outras. |
@@ -188,14 +205,14 @@ Arrasta o quadro pela barra de cima e puxa o canto de baixo para mudar o tamanho
 
 ### Partilhado entre controladores
 
-Com o plugin em dois ou mais controladores do mesmo aeroporto, o que um muda à mão aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V**, **L** e as viaturas. Quem se liga mais tarde recebe a lista toda.
+Com o plugin em dois ou mais controladores do mesmo aeroporto, o que um muda à mão aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V** e **L**. Quem se liga mais tarde recebe a lista toda.
 
 ## Se algo correr mal
 
 | Problema | O que fazer |
 |---|---|
-| Uma partida não entra no quadro. | Precisa de um estado no chão (**PUSH**, **TAXI**, **LINE UP** ou **TAKE OFF**) ou de ser assumida pela torre. |
-| Tirei uma fita e ela não volta. | Volta quando o estado do voo no chão mudar, por exemplo com um **PUSH** novo. |
+| Uma partida não entra no quadro. | Vê se o piloto já mandou o plano de voo e se a origem é o teu aeroporto. |
+| Tirei uma fita e ela não volta. | Volta quando o estado do voo no chão mudar, por exemplo com um **PUSH**. |
 | O aviso toca quando não deve. | Põe a fita na pista antes de autorizares a entrada, ou desliga o aviso com `.LFRRWY`. |
 | Não aparece nada no radar. | Em **OTHER SET** > **Plug-ins...** confirma que o ecrã que estás a usar está na lista **Allowed to draw on types**. |
 | O EuroScope diz que não consegue carregar o plugin. | Botão direito no ficheiro `.dll` > **Propriedades** > visto em **Desbloquear** > **OK**. O Windows bloqueia ficheiros que vêm da internet. |
@@ -209,10 +226,10 @@ Se nada disto resolver, abre um **Issue** na página do projeto (https://github.
 | APP | Aproximação |
 | CFL | Nível autorizado |
 | EOBT | Hora prevista de saída da stand |
-| FOD | Objetos soltos na pista |
 | QNH | Pressão para o altímetro |
 | RFL | Nível pedido no plano de voo |
 | SID | Saída normalizada |
+| STAR | Chegada normalizada |
 | TWR | Torre |
 | VFR | Voo visual |
 
@@ -225,6 +242,8 @@ Para compilar: Python 3 com `pip install ziglang`, o ficheiro `EuroScopePlugIn.h
 ```
 bash src/build.sh Runway-Sequence
 ```
+
+Os instaladores estão em [`installer`](installer) (NSIS). O [`plugon.cpp`](installer/plugon.cpp) é o que liga os plugins nos perfis do EuroScope.
 
 ## Licença
 
