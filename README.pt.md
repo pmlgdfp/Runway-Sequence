@@ -12,7 +12,7 @@ Fitas eletrónicas para a torre, no EuroScope.
 
 1. Descarrega [`Runway-Sequence-Quick.exe`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence-Quick.exe), fecha o EuroScope e dá-lhe dois cliques. Ele instala tudo sozinho.
 2. Abre o EuroScope: já está ligado.
-3. A janela aparece no radar. Escreve `.LFRSEQ` e carrega em <kbd>Enter</kbd> para a fechar ou voltar a abrir.
+3. As duas listas aparecem no radar. Escreve `.LFRSEQ` e carrega em <kbd>Enter</kbd> para fechar ou abrir a **RWY Sequence**, e `.LFRDSEQ` para a **DEP Sequence**.
 
 Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [Instalar](#instalar).
 
@@ -20,15 +20,17 @@ Também há o instalador normal, o `.zip` e os ficheiros soltos: está tudo em [
 
 ### O que é
 
-O **Runway Sequence** é um quadro de fitas eletrónicas para a torre. Cada avião tem uma fita. Em cima estão os que voam, ao meio os que estão na pista e em baixo os que estão no chão.
+O **Runway Sequence** dá à torre duas listas de fitas eletrónicas, uma ao lado da outra. Cada avião tem uma fita.
+
+- **DEP Sequence**: as partidas paradas, com plano de voo, à espera da autorização ou do push.
+- **RWY Sequence**: os aviões a mexer. As partidas depois do push e as chegadas, desde a final até ao stand. A fita vermelha é a pista.
 
 ### Para que serve
 
-- Dar a autorização às partidas: todos os aviões no chão com plano de voo aparecem no quadro.
-- Saber sempre se a pista está livre (linha amarela) ou ocupada (linha vermelha).
+- Ver logo quem já tem a autorização e quem ainda não tem.
+- Seguir cada avião do push até à descolagem, e da final até ao stand.
 - Ordenar as chegadas e as partidas, arrastando as fitas.
-- Ser avisado, com som, se alguém entrar na pista sem autorização.
-- Ver a mesma lista que os outros controladores que também tenham o plugin.
+- Ver a mesma RWY Sequence que os outros controladores que também tenham o plugin.
 
 ### O que é preciso
 
@@ -95,128 +97,119 @@ Para escolher à mão escreve `.LFRAIRPORT` e o código ICAO, por exemplo `.LFRA
 
 As fitas servem **uma pista de cada vez**: a que estiver ativa no EuroScope.
 
-## O quadro
+## As duas listas
 
-### As partes do quadro
+### As partes
 
-![O quadro das fitas, com um avião na pista](images/rsq-board-numbered.png)
+![A DEP Sequence, à esquerda, e a RWY Sequence, à direita](images/rsq-board-numbered.png)
 
 | N.º | O que é |
 |---|---|
-| **1** | **No ar**: por cima da linha. O que está mais perto da linha é o próximo. |
-| **2** | **V** é aproximação visual e **L** é autorizado a aterrar. Ficam verdes quando os ligas. |
-| **3** | Casa para uma letra tua (por exemplo `E`, `W` ou `L`). |
-| **4** | A **linha da pista**, com o nome dela. Amarela é livre, vermelha é ocupada. |
-| **5** | **Na pista**: a fita fica dentro do vermelho. |
-| **6** | **No chão, já a mexer**: START UP, PUSH, TAXI, e as chegadas que já livraram a pista. |
-| **7** | **No chão, parados**: por hora de saída. |
-| **8** | **CLR**: verde quando a autorização já foi dada. |
-| **9** | Puxa o canto para mudar o tamanho. |
+| **1** | **Com autorização**, por hora de saída. |
+| **2** | **Sem autorização**, por baixo da linha escura. |
+| **3** | **CLR**: clica quando dás a autorização. Fica verde e a fita sobe para o grupo de cima. |
+| **4** | Casa para uma letra tua, por exemplo o lado do push ou o caminho do taxi (`E`, `W`). |
+| **5** | **Por cima da vermelha**: na pista ou no ar. A que está mais perto da vermelha é a próxima. |
+| **6** | **A fita vermelha é a pista.** |
+| **7** | **Por baixo da vermelha**: no chão, a mexer. |
+| **8** | Puxa o canto para mudar o tamanho. As duas listas têm um. |
 
 ### O que diz cada fita
 
-![Uma fita de partida](images/rsq-strip-numbered.png)
+![Em cima, uma partida na DEP Sequence. Em baixo, uma chegada](images/rsq-strip-numbered.png)
 
 | N.º | O que é |
 |---|---|
 | **1** | Indicativo, tipo de avião e esteira. |
 | **2** | Destino e stand. Numa chegada é a origem. |
 | **3** | SID e pista. Numa chegada é a STAR. |
-| **4** | Nível pedido e, por baixo, o autorizado. |
-| **5** | Squawk e, por baixo, o QNH. |
-| **6** | Hora de saída e o botão **CLR**. Numa chegada é a hora a que aterra, com **V** e **L**. |
-| **7** | Casa para a letra. |
+| **4** | Nível pedido e squawk. Numa chegada é o nível autorizado. |
+| **5** | Hora de saída e, na DEP Sequence, o botão **CLR**. Numa chegada é a hora a que aterra. |
+| **6** | Casa para a letra. Clica nela e escreve; o botão direito apaga. |
 
-O que ainda falta aparece a cinzento, com o nome: `ST`, `SID`, `RWY`, `CFL`, `SSR`.
-
-| Cor | Quem é |
-|---|---|
-| Azul | Partida. |
-| Amarelo | Chegada. |
-| Vermelho a piscar | O avião que causou o aviso. |
+As partidas são **azuis** e as chegadas **amarelas**.
 
 ## Passo a passo
 
 ### Dar a autorização
 
-1. Procura o avião na parte de baixo. Entra sozinho assim que manda o plano de voo.
-2. Clica no que falta: **SID**, **RWY**, **CFL** ou **SSR**. Abre a lista para escolheres.
-3. Lê a autorização ao piloto e clica em **CLR**: fica verde.
+1. Procura o avião na **DEP Sequence**. Entra sozinho assim que manda o plano de voo.
+2. Se faltar alguma coisa, clica no sítio da **SID**, da **pista** ou do **squawk**, mesmo vazio. Abre a lista do EuroScope para escolheres.
+3. Lê a autorização ao piloto e clica em **CLR**.
 
-### Uma partida, até ao ar
+### Uma partida, do push até ao ar
 
-1. Com **START UP**, **PUSH** ou **TAXI**, a fita sobe para junto da pista.
-2. Com **LINE UP** ou **TAKE OFF**, passa para a pista e a linha fica vermelha. Também a podes arrastar para lá.
-3. Quando descola, passa sozinha para cima e a linha volta a amarelo.
+1. Põe o estado **PUSH** no EuroScope, como sempre, ou arrasta a fita para cima da **RWY Sequence**: fica com o **PUSH** posto. A fita passa de uma lista para a outra e leva a letra com ela.
+2. Com **TAXI**, continua por baixo da vermelha. Arrasta as fitas para as pôr pela ordem em que vão sair.
+3. Com **LINE UP** ou **TAKE OFF**, passa sozinha para cima da vermelha. Se voltares a pôr **TAXI**, desce outra vez.
+4. Depois de descolar, sai da lista quando a aproximação assume o voo.
+
+Uma partida que volta ao stand regressa à **DEP Sequence** 5 segundos depois.
 
 ### Uma chegada
 
-1. Entra em cima quando a torre assume o voo, ou sozinha a 10 NM na final.
-2. Carrega em **L** quando a autorizas a aterrar.
-3. Ao aterrar, passa sozinha para a pista.
-4. Quando livra a pista, desce para os que estão no chão. Ao parar na stand, sai do quadro.
-
-Se o piloto mandar o plano do voo seguinte, a fita volta a entrar, já como partida.
+1. Entra sozinha na **RWY Sequence**, por cima da vermelha, pouco antes de chegar à final. Um voo VFR entra quando a torre o assume.
+2. Quando livrar a pista, arrasta a fita para baixo da vermelha.
+3. Sai sozinha 5 segundos depois de entrar no stand.
 
 ### Mudar uma fita de sítio
 
-1. Carrega na fita com o botão esquerdo e arrasta. Uma cópia segue o rato.
-2. Larga-a onde a queres. Fica nesse sítio, e as que estão por cima dela também.
+1. Carrega na fita com o botão esquerdo e arrasta. Uma linha branca mostra onde vai ficar.
+2. Larga-a. Na **DEP Sequence** só muda de lugar dentro do grupo dela.
 
 > [!NOTE]
-> Clicar numa fita sem arrastar seleciona o avião. O botão direito tira a fita do quadro.
+> Clicar numa fita sem arrastar seleciona o avião. O botão direito tira a fita da lista: volta quando o estado do voo no chão mudar.
 
-### O aviso de pista
+### Os botões V e L nas chegadas
 
-![O aviso: a linha pisca com o indicativo de quem entrou](images/rsq-alert.png)
+![Uma chegada com o **L** ligado](images/rsq-vl.png)
 
-O aviso aparece em dois casos: alguém **entra na pista sem a fita lá**, ou alguém **aterra com a pista ocupada e sem o L ligado**. A linha pisca, aparece o indicativo e ouve-se um som.
-
-1. Resolve primeiro com o piloto.
-2. Se a entrada é para ficar, arrasta a fita para a pista: o aviso acaba. Numa chegada, basta carregar em **L**.
-3. Para calar só o som, clica na linha.
-
-> [!WARNING]
-> O aviso é uma ajuda e só vê o que a VATSIM transmite. Olha sempre para o radar de solo e para a pista.
+Escreve `.LFRVL` para os pores nas chegadas, e outra vez para os tirares. **V** é aproximação visual e **L** é autorizado a aterrar. Ficam verdes quando os ligas.
 
 ### Escolher a stand
 
-1. Clica na stand (ou em `ST`).
+1. Na **RWY Sequence**, clica na stand.
 2. Escolhe uma na lista. As ocupadas dizem quem lá está.
 3. **AUTO** volta à escolha automática; **Write...** deixa escrever.
 
 ### Muitos aviões
 
-Quando não cabem todos, a linha da pista sobe para dar espaço em baixo. Se mesmo assim faltarem, a linha diz quantos (por exemplo `+4`) e a roda do rato anda na lista.
+Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço. Se mesmo assim faltarem, aparece no título quantas são (por exemplo `+4`). Clica aí para ver as seguintes.
 
 ### Tamanho e sítio
 
-Arrasta o quadro pela barra de cima e puxa o canto de baixo para mudar o tamanho.
+Arrasta cada lista pela barra do título. Puxa o canto de baixo: para o lado muda o tamanho das fitas nas duas listas, para baixo muda quantas cabem.
 
 ## Comandos
 
 | Comando | O que faz |
 |---|---|
-| `.LFRSEQ` | Abre ou fecha o quadro. |
-| `.LFRSEQ 90` | Tamanho das fitas, em percentagem (70 a 200). |
-| `.LFRSEQ 5 15` | Quantas fitas cabem por cima e por baixo da linha. |
-| `.LFRRWY` | Liga ou desliga o aviso de pista. |
-| `.LFRFINAL 10` | Distância, em NM, a que as chegadas entram sozinhas. Com 0, só entram quando a torre assume. |
+| `.LFRSEQ` | Abre ou fecha a RWY Sequence. |
+| `.LFRDSEQ` | Abre ou fecha a DEP Sequence. |
+| `.LFRSEQ 90` | Tamanho das fitas das duas listas, em percentagem (70 a 200). |
+| `.LFRSEQ 5 15` | Quantas fitas cabem por cima e por baixo da vermelha. |
+| `.LFRDSEQ 12` | Quantas fitas cabem na DEP Sequence (3 a 30). |
+| `.LFRVL` | Põe ou tira os botões **V** e **L** nas chegadas. |
+| `.LFRFINAL 10` | Até que distância, em NM, as chegadas entram sozinhas na final. Com 0, só entram quando a torre assume. |
 | `.LFRSYNC` | Liga ou desliga a partilha com os outros controladores. |
 | `.LFRTIDY` | Arruma as janelas do radar de solo sem taparem o mapa nem umas às outras. |
 | `.LFRAIRPORT XXXX` | Escolhe o aeroporto. |
 
 ### Partilhado entre controladores
 
-Com o plugin em dois ou mais controladores do mesmo aeroporto, o que um muda à mão aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V** e **L**. Quem se liga mais tarde recebe a lista toda.
+Com o plugin em dois ou mais controladores do mesmo aeroporto, o que um muda à mão na **RWY Sequence** aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **V** e **L**. Quem se liga mais tarde recebe a lista toda.
+
+A autorização, a SID, a pista, o squawk e os estados **PUSH**, **TAXI** e **LINE UP** são os do EuroScope: todos os controladores os veem, com ou sem o plugin.
 
 ## Se algo correr mal
 
 | Problema | O que fazer |
 |---|---|
-| Uma partida não entra no quadro. | Vê se o piloto já mandou o plano de voo e se a origem é o teu aeroporto. |
+| Uma partida não aparece na DEP Sequence. | Vê se o piloto já mandou o plano de voo e se a origem é o teu aeroporto. Se já tiver **PUSH** ou **TAXI**, está na RWY Sequence. |
+| Arrastei a fita para a RWY Sequence e ela não passou. | Outro controlador tem o voo assumido. Só ele pode pôr o **PUSH**. |
 | Tirei uma fita e ela não volta. | Volta quando o estado do voo no chão mudar, por exemplo com um **PUSH**. |
-| O aviso toca quando não deve. | Põe a fita na pista antes de autorizares a entrada, ou desliga o aviso com `.LFRRWY`. |
+| Continuo a ver a lista antiga, com uma linha amarela. | Tens outra ferramenta desta família numa versão anterior. Instala a versão nova de todas as que usas. |
+| Só vejo uma das listas. | Escreve `.LFRSEQ` para a RWY Sequence ou `.LFRDSEQ` para a DEP Sequence. |
 | Não aparece nada no radar. | Em **OTHER SET** > **Plug-ins...** confirma que o ecrã que estás a usar está na lista **Allowed to draw on types**. |
 | O EuroScope diz que não consegue carregar o plugin. | Botão direito no ficheiro `.dll` > **Propriedades** > visto em **Desbloquear** > **OK**. O Windows bloqueia ficheiros que vêm da internet. |
 
@@ -226,11 +219,6 @@ Se nada disto resolver, abre um **Issue** na página do projeto (https://github.
 
 | Sigla | Significado |
 |---|---|
-| APP | Aproximação |
-| CFL | Nível autorizado |
-| EOBT | Hora prevista de saída da stand |
-| QNH | Pressão para o altímetro |
-| RFL | Nível pedido no plano de voo |
 | SID | Saída normalizada |
 | STAR | Chegada normalizada |
 | TWR | Torre |

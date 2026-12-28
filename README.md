@@ -12,7 +12,7 @@ Electronic strips for the tower, in EuroScope.
 
 1. Download [`Runway-Sequence-Quick.exe`](https://github.com/pmlgdfp/Runway-Sequence/releases/latest/download/Runway-Sequence-Quick.exe), close EuroScope and double-click it. It installs everything by itself.
 2. Open EuroScope: it is already on.
-3. The window appears on the radar. Type `.LFRSEQ` and press <kbd>Enter</kbd> to close it or open it again.
+3. The two lists appear on the radar. Type `.LFRSEQ` and press <kbd>Enter</kbd> to close or open **RWY Sequence**, and `.LFRDSEQ` for **DEP Sequence**.
 
 There is also the normal installer, the `.zip` and the single files: see [Installation](#installation).
 
@@ -20,15 +20,17 @@ There is also the normal installer, the `.zip` and the single files: see [Instal
 
 ### What it is
 
-**Runway Sequence** is a board of electronic strips for the tower. Every aircraft has a strip. At the top are the ones in the air, in the middle the ones on the runway and at the bottom the ones on the ground.
+**Runway Sequence** gives the tower two lists of electronic strips, side by side. Every aircraft has a strip.
+
+- **DEP Sequence**: the parked departures, with a flight plan, waiting for the clearance or for the push.
+- **RWY Sequence**: the moving aircraft. The departures after the push and the arrivals, from final to the stand. The red strip is the runway.
 
 ### What it is for
 
-- Giving the clearance to the departures: all the aircraft on the ground with a flight plan appear on the board.
-- Always knowing whether the runway is free (yellow line) or occupied (red line).
+- Seeing at once who already has the clearance and who does not.
+- Following each aircraft from the push until take-off, and from final to the stand.
 - Putting arrivals and departures in order, by dragging the strips.
-- Being warned, with a sound, when someone enters the runway without clearance.
-- Seeing the same list as the other controllers who also have the plug-in.
+- Seeing the same RWY Sequence as the other controllers who also have the plug-in.
 
 ### What you need
 
@@ -95,128 +97,119 @@ To choose by hand, type `.LFRAIRPORT` and the ICAO code, for example `.LFRAIRPOR
 
 The strips serve **one runway at a time**: the one that is active in EuroScope.
 
-## The board
+## The two lists
 
-### The parts of the board
+### The parts
 
-![The strip board, with an aircraft on the runway](images/rsq-board-numbered.png)
+![DEP Sequence, on the left, and RWY Sequence, on the right](images/rsq-board-numbered.png)
 
 | No. | What it is |
 |---|---|
-| **1** | **In the air**: above the line. The one closest to the line is the next one. |
-| **2** | **V** is visual approach and **L** is cleared to land. They turn green when you switch them on. |
-| **3** | Cell for a letter of yours (for example `E`, `W` or `L`). |
-| **4** | The **runway line**, with its name. Yellow is free, red is occupied. |
-| **5** | **On the runway**: the strip is inside the red. |
-| **6** | **On the ground, already moving**: START UP, PUSH, TAXI, and the arrivals that have vacated the runway. |
-| **7** | **On the ground, parked**: by departure time. |
-| **8** | **CLR**: green when the clearance has been given. |
-| **9** | Pull the corner to change the size. |
+| **1** | **With clearance**, by departure time. |
+| **2** | **Without clearance**, below the dark line. |
+| **3** | **CLR**: click it when you give the clearance. It turns green and the strip goes up to the top group. |
+| **4** | Cell for a letter of yours, for example the direction of the push or the taxi route (`E`, `W`). |
+| **5** | **Above the red strip**: on the runway or in the air. The one closest to the red strip is the next one. |
+| **6** | **The red strip is the runway.** |
+| **7** | **Below the red strip**: on the ground, moving. |
+| **8** | Pull the corner to change the size. Both lists have one. |
 
 ### What each strip says
 
-![A departure strip](images/rsq-strip-numbered.png)
+![At the top, a departure in the DEP Sequence. At the bottom, an arrival](images/rsq-strip-numbered.png)
 
 | No. | What it is |
 |---|---|
 | **1** | Callsign, aircraft type and wake category. |
 | **2** | Destination and stand. In an arrival it is the origin. |
 | **3** | SID and runway. In an arrival it is the STAR. |
-| **4** | Requested level and, below it, the cleared one. |
-| **5** | Squawk and, below it, the QNH. |
-| **6** | Departure time and the **CLR** button. In an arrival it is the landing time, with **V** and **L**. |
-| **7** | Cell for the letter. |
+| **4** | Requested level and squawk. In an arrival it is the cleared level. |
+| **5** | Departure time and, in the DEP Sequence, the **CLR** button. In an arrival it is the landing time. |
+| **6** | Cell for the letter. Click it and type; the right button clears it. |
 
-What is still missing appears in grey, with its name: `ST`, `SID`, `RWY`, `CFL`, `SSR`.
-
-| Colour | Who it is |
-|---|---|
-| Blue | Departure. |
-| Yellow | Arrival. |
-| Flashing red | The aircraft that caused the alert. |
+Departures are **blue** and arrivals are **yellow**.
 
 ## Step by step
 
 ### Giving the clearance
 
-1. Look for the aircraft in the lower part. It enters by itself as soon as it sends its flight plan.
-2. Click what is missing: **SID**, **RWY**, **CFL** or **SSR**. The list opens for you to choose.
-3. Read the clearance to the pilot and click **CLR**: it turns green.
+1. Look for the aircraft in the **DEP Sequence**. It enters by itself as soon as it sends its flight plan.
+2. If something is missing, click the place of the **SID**, the **runway** or the **squawk**, even if it is empty. The EuroScope list opens for you to choose.
+3. Read the clearance to the pilot and click **CLR**.
 
-### A departure, until it is in the air
+### A departure, from the push to the air
 
-1. With **START UP**, **PUSH** or **TAXI**, the strip goes up, next to the runway.
-2. With **LINE UP** or **TAKE OFF**, it goes to the runway and the line turns red. You can also drag it there.
-3. When it takes off, it goes to the upper part by itself and the line turns yellow again.
+1. Set the **PUSH** state in EuroScope, as always, or drag the strip onto the **RWY Sequence**: the **PUSH** state is set for you. The strip goes from one list to the other and takes its letter with it.
+2. With **TAXI**, it stays below the red strip. Drag the strips to put them in the order in which they will leave.
+3. With **LINE UP** or **TAKE OFF**, it goes above the red strip by itself. If you set **TAXI** again, it goes back down.
+4. After take-off, it leaves the list when the approach assumes the flight.
+
+A departure that returns to the stand goes back to the **DEP Sequence** 5 seconds later.
 
 ### An arrival
 
-1. It enters at the top when the tower assumes the flight, or by itself at 10 NM on final.
-2. Press **L** when you clear it to land.
-3. On landing, it goes to the runway by itself.
-4. When it vacates the runway, it goes down to the ones on the ground. When it stops at the stand, it leaves the board.
-
-If the pilot sends the flight plan of the next flight, the strip comes back, now as a departure.
+1. It enters the **RWY Sequence** by itself, above the red strip, shortly before it reaches final. A VFR flight enters when the tower assumes it.
+2. When it vacates the runway, drag the strip below the red one.
+3. It leaves by itself 5 seconds after it enters the stand.
 
 ### Moving a strip
 
-1. Press the left button on the strip and drag. A copy follows the mouse.
-2. Drop it where you want it. It stays in that place, and so do the ones above it.
+1. Press the left button on the strip and drag. A white line shows where it will go.
+2. Drop it. In the **DEP Sequence** it moves only inside its own group.
 
 > [!NOTE]
-> Clicking a strip without dragging selects the aircraft. The right button removes the strip from the board.
+> Clicking a strip without dragging selects the aircraft. The right button removes the strip from the list: it comes back when the ground state of the flight changes.
 
-### The runway alert
+### The V and L buttons on the arrivals
 
-![The alert: the line flashes with the callsign of who entered](images/rsq-alert.png)
+![An arrival with **L** switched on](images/rsq-vl.png)
 
-The alert appears in two cases: someone **enters the runway without a strip there**, or someone **lands with the runway occupied and without L switched on**. The line flashes, the callsign appears and a sound is heard.
-
-1. First, sort it out with the pilot.
-2. If the entry is accepted, drag the strip to the runway: the alert ends. For an arrival, pressing **L** is enough.
-3. To stop only the sound, click the line.
-
-> [!WARNING]
-> The alert is only a help, and it sees only what VATSIM transmits. Always look at the ground radar and at the runway.
+Type `.LFRVL` to put them on the arrivals, and again to take them out. **V** is visual approach and **L** is cleared to land. They turn green when you switch them on.
 
 ### Choosing the stand
 
-1. Click the stand (or `ST`).
+1. In the **RWY Sequence**, click the stand.
 2. Choose one from the list. The occupied ones say who is there.
 3. **AUTO** goes back to the automatic choice; **Write...** lets you type it.
 
 ### Many aircraft
 
-When they do not all fit, the runway line goes up to make room below. If some are still missing, the line says how many (for example `+4`) and the mouse wheel scrolls the list.
+When the strips at the bottom do not fit, the red one goes up to make room. If some are still missing, the title bar says how many (for example `+4`). Click it to see the next ones.
 
 ### Size and place
 
-Drag the board by its title bar and pull the bottom corner to change its size.
+Drag each list by its title bar. Pull the bottom corner: sideways it changes the size of the strips in both lists, downwards it changes how many fit.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `.LFRSEQ` | Opens or closes the board. |
-| `.LFRSEQ 90` | Size of the strips, in per cent (70 to 200). |
-| `.LFRSEQ 5 15` | How many strips fit above and below the line. |
-| `.LFRRWY` | Switches the runway alert on or off. |
-| `.LFRFINAL 10` | Distance, in NM, at which arrivals enter by themselves. With 0, they enter only when the tower assumes them. |
+| `.LFRSEQ` | Opens or closes the RWY Sequence. |
+| `.LFRDSEQ` | Opens or closes the DEP Sequence. |
+| `.LFRSEQ 90` | Size of the strips of both lists, in per cent (70 to 200). |
+| `.LFRSEQ 5 15` | How many strips fit above and below the red one. |
+| `.LFRDSEQ 12` | How many strips fit in the DEP Sequence (3 to 30). |
+| `.LFRVL` | Puts the **V** and **L** buttons on the arrivals, or takes them out. |
+| `.LFRFINAL 10` | Up to what distance, in NM, arrivals on final enter by themselves. With 0, they enter only when the tower assumes them. |
 | `.LFRSYNC` | Switches the sharing with the other controllers on or off. |
 | `.LFRTIDY` | Arranges the windows of the ground radar so that they do not cover the map or each other. |
 | `.LFRAIRPORT XXXX` | Chooses the airport. |
 
 ### Shared between controllers
 
-With the plug-in on two or more controllers of the same airport, what one changes by hand appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **V** and **L**. Whoever connects later receives the whole list.
+With the plug-in on two or more controllers of the same airport, what one changes by hand in the **RWY Sequence** appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **V** and **L**. Whoever connects later receives the whole list.
+
+The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **LINE UP** states are the ones of EuroScope: every controller sees them, with or without the plug-in.
 
 ## If something goes wrong
 
 | Problem | What to do |
 |---|---|
-| A departure does not enter the board. | Check that the pilot has already sent the flight plan and that the origin is your airport. |
+| A departure does not appear in the DEP Sequence. | Check that the pilot has already sent the flight plan and that the origin is your airport. If it already has **PUSH** or **TAXI**, it is in the RWY Sequence. |
+| I dragged the strip to the RWY Sequence and it did not go. | Another controller has the flight assumed. Only that controller can set **PUSH**. |
 | I removed a strip and it does not come back. | It comes back when the ground state of the flight changes, for example with a **PUSH**. |
-| The alert sounds when it should not. | Put the strip on the runway before you clear the entry, or switch the alert off with `.LFRRWY`. |
+| I still see the old list, with a yellow line. | You have another tool of this family in an older version. Install the new version of all the ones you use. |
+| I see only one of the lists. | Type `.LFRSEQ` for the RWY Sequence or `.LFRDSEQ` for the DEP Sequence. |
 | Nothing appears on the radar. | In **OTHER SET** > **Plug-ins...** check that the display you are using is in the list **Allowed to draw on types**. |
 | EuroScope says that it cannot load the plug-in. | Right-click the `.dll` file > **Properties** > tick **Unblock** > **OK**. Windows blocks files that come from the internet. |
 
@@ -226,11 +219,6 @@ If none of this helps, open an **Issue** on the project page (https://github.com
 
 | Abbreviation | Meaning |
 |---|---|
-| APP | Approach |
-| CFL | Cleared flight level |
-| EOBT | Estimated off-block time |
-| QNH | Altimeter pressure setting |
-| RFL | Requested flight level |
 | SID | Standard instrument departure |
 | STAR | Standard arrival route |
 | TWR | Tower |
