@@ -28,6 +28,7 @@ There is also the normal installer, the `.zip` and the single files: see [Instal
 ### What it is for
 
 - Seeing at once who already has the clearance and who does not.
+- Knowing by the colour whether a flight with a **CTOT** still has to wait or can go.
 - Following each aircraft from the push until take-off, and from final to the stand.
 - Putting arrivals and departures in order, by dragging the strips.
 - Seeing the same lists as the other controllers who also have the plug-in.
@@ -105,9 +106,9 @@ The strips serve **one runway at a time**: the one that is active in EuroScope.
 
 | No. | What it is |
 |---|---|
-| **1** | **With clearance**, by departure time. |
-| **2** | **Without clearance**, below the dark line. |
-| **3** | **CLR**: click it when you give the clearance. It turns green and the strip goes up to the top group. |
+| **1** | **By departure time**, with or without clearance. |
+| **2** | **CTOT**, in place of the departure time. The colour says whether it is time. |
+| **3** | **CLR**: click it when you give the clearance. It turns green. |
 | **4** | Cell for a letter of yours, for example the direction of the push or the taxi route (`E`, `W`). |
 | **5** | **Above the red strip**: on the runway or in the air. The one closest to the red strip is the next one. |
 | **6** | **The red strip is the runway.** |
@@ -120,11 +121,11 @@ The strips serve **one runway at a time**: the one that is active in EuroScope.
 
 | No. | What it is |
 |---|---|
-| **1** | Callsign, aircraft type and wake category. |
-| **2** | Destination and stand. In an arrival it is the origin. |
-| **3** | SID and runway. In an arrival it is the STAR. |
+| **1** | Callsign, aircraft type and wake category. Clicking the **type** opens the flight plan. |
+| **2** | Destination and stand. In an arrival it is the origin. Clicking the **destination** opens the flight plan too. |
+| **3** | SID, or **RWY HDG**, and runway. Clicking the **SID** opens the list. In an arrival it is the STAR. |
 | **4** | Requested level and squawk. In an arrival it is the cleared level. |
-| **5** | Departure time and, in the DEP Sequence, the **CLR** button. In an arrival it is the landing time. |
+| **5** | Departure time or **CTOT** and, in the DEP Sequence, the **CLR** button. In an arrival it is the landing time. |
 | **6** | Cell for the letter. Click it and type; the right button clears it. |
 
 Departures are **blue** and arrivals are **yellow**.
@@ -134,8 +135,34 @@ Departures are **blue** and arrivals are **yellow**.
 ### Giving the clearance
 
 1. Look for the aircraft in the **DEP Sequence**. It enters by itself as soon as it sends its flight plan.
-2. If something is missing, click the place of the **SID**, the **runway** or the **squawk**, even if it is empty. The EuroScope list opens for you to choose.
+2. If something is missing, click the place of the **SID**, the **runway** or the **squawk**, even if it is empty, and choose from the list.
 3. Read the clearance to the pilot and click **CLR**.
+
+### The SID, RWY HDG and the route
+
+Click the **SID** of a departure, in either list. The list of the SIDs of its runway opens.
+
+![The list that opens when you click the SID](images/rsq-sid.png)
+
+- **A SID**: it goes into the flight plan, as in the EuroScope list.
+- **RWY HDG**: the strip says **RWY HDG** instead of the SID, also on the other controllers with the plug-in. In EuroScope the heading of the runway is assigned, for those who do not have it. It goes away when you choose a SID or when the runway changes.
+- **Edit route...**: opens the flight plan of EuroScope, where you change the route.
+
+Clicking the **aircraft type** or the **destination** opens the flight plan straight away. With the mouse over them, the route appears on the bottom line of EuroScope.
+
+### The CTOT
+
+When a flight has a **CTOT**, it takes the place of the departure time, with a **C** in front (for example `C1143`). The strip is placed by the time at which it has to leave the stand.
+
+| Colour | DEP Sequence | RWY Sequence |
+|---|---|---|
+| **Yellow** | Too early for the push. | Too early for take-off. |
+| **Green** | Time to push. | Time to take off. |
+| **Red** | Running out, or already gone. | Running out, or already gone. |
+
+The take-off can be from 5 minutes before to 10 minutes after the CTOT. It turns red in the last 3 minutes. In the DEP Sequence, the colour already includes the taxi time.
+
+The plug-in reads the CTOTs of the network from `viff-system.network`, once a minute, while you are connected.
 
 ### A departure, from the push to the air
 
@@ -152,25 +179,19 @@ A departure that returns to the stand goes back to the **DEP Sequence** 5 second
 2. When it vacates the runway, drag the strip below the red one.
 3. It leaves by itself 5 seconds after it enters the stand.
 
-### Moving a strip
+To change the **stand**, click it and choose one from the list. The occupied ones say who is there. **AUTO** goes back to the automatic choice and **Write...** lets you type it. Any controller with the lists open can change it.
 
-1. Press the left button on the strip and drag. A white line shows where it will go.
-2. Drop it. In the **DEP Sequence** it moves only inside its own group.
-
-> [!NOTE]
-> Clicking a strip without dragging selects the aircraft. The right button removes the strip from the list: it comes back when the ground state of the flight changes.
-
-### The V and L buttons on the arrivals
+The arrivals can also have two buttons: **V**, visual approach, and **L**, cleared to land. They turn green when you switch them on. Type `.LFRVL` to put them there, and again to take them out.
 
 ![An arrival with **L** switched on](images/rsq-vl.png)
 
-Type `.LFRVL` to put them on the arrivals, and again to take them out. **V** is visual approach and **L** is cleared to land. They turn green when you switch them on.
+### Moving a strip
 
-### Choosing the stand
+1. Press the left button on any part of the strip, except the cell for the letter, and drag. A white line shows where it will go.
+2. Drop it. In the **DEP Sequence**, the others stay in order of departure time.
 
-1. In the **RWY Sequence**, click the stand.
-2. Choose one from the list. The occupied ones say who is there.
-3. **AUTO** goes back to the automatic choice; **Write...** lets you type it.
+> [!NOTE]
+> Clicking the callsign without dragging only selects the aircraft. The right button on the callsign removes the strip from the list: it comes back when the ground state of the flight changes.
 
 ### Size, place and many aircraft
 
@@ -185,7 +206,7 @@ When the strips at the bottom do not fit, the red one goes up to make room. If s
 | `.LFRSEQ` | Opens or closes the RWY Sequence. |
 | `.LFRDSEQ` | Opens or closes the DEP Sequence. |
 | `.LFRSEQ 90` | Size of the strips of both lists, in per cent (70 to 200). |
-| `.LFRSEQ 5 15` | How many strips fit above and below the red one. |
+| `.LFRSEQ 6 14` | How many strips fit above and below the red one. |
 | `.LFRDSEQ 12` | How many strips fit in the DEP Sequence (3 to 30). |
 | `.LFRVL` | Puts the **V** and **L** buttons on the arrivals, or takes them out. |
 | `.LFRFINAL 10` | Up to what distance, in NM, arrivals on final enter by themselves. With 0, they enter only when the tower assumes them. |
@@ -195,9 +216,7 @@ When the strips at the bottom do not fit, the red one goes up to make room. If s
 
 ## With other controllers
 
-### Who moves what
-
-When more than one controller of the airport has the plug-in, each one moves only its own strips. You see the strips of the others, but you cannot drag them or write on them.
+When more than one controller of the airport has the plug-in, each one moves only its own strips. You see the strips of the others, but you cannot drag them or write on them, except for the stand of an arrival.
 
 | Position | Moves |
 |---|---|
@@ -208,7 +227,7 @@ When more than one controller of the airport has the plug-in, each one moves onl
 
 A position without the plug-in, or with the lists closed, does not count: in that case, GND can also take the arrivals down.
 
-What one changes by hand in the two lists appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **V** and **L**. Whoever connects later receives everything.
+What one changes by hand in the two lists appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **RWY HDG**, **V** and **L**. Whoever connects later receives everything.
 
 The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **LINE UP** states are the ones of EuroScope: every controller sees them, with or without the plug-in.
 
@@ -219,6 +238,7 @@ The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **
 | A departure does not appear in the DEP Sequence. | Check that the pilot has already sent the flight plan and that the origin is your airport. If it already has **PUSH** or **TAXI**, it is in the RWY Sequence. |
 | I cannot drag a strip. | Move the mouse over it: it says who can move it. With GND and TWR online, each one moves only its own strips. To move everything on your screen only, type `.LFRSYNC`. |
 | I dragged the strip to the RWY Sequence and it did not go. | Another controller has the flight assumed. Only that controller can set **PUSH**. |
+| I do not see any CTOT. | It appears only on the flights that the network gave one to. On many days there are none. |
 | I removed a strip and it does not come back. | It comes back when the ground state of the flight changes, for example with a **PUSH**. |
 | I still see the old list, with a yellow line. | You have another tool of this family in an older version. Install the new version of all the ones you use. |
 | I see only one of the lists. | Type `.LFRSEQ` for the RWY Sequence or `.LFRDSEQ` for the DEP Sequence. |
@@ -231,6 +251,8 @@ If none of this helps, open an **Issue** on the project page (https://github.com
 
 | Abbreviation | Meaning |
 |---|---|
+| CTOT | Calculated take-off time (slot) |
+| EOBT | Estimated off-block time |
 | SID | Standard instrument departure |
 | STAR | Standard arrival route |
 | TWR | Tower |
