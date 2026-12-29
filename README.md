@@ -110,7 +110,7 @@ The strips serve **one runway at a time**: the one that is active in EuroScope.
 | **2** | **CTOT**, in place of the departure time. The colour says whether it is time. |
 | **3** | **CLR**: click it when you give the clearance. It turns green. |
 | **4** | Cell for a letter of yours, for example the direction of the push or the taxi route (`E`, `W`). |
-| **5** | **Above the red strip**: on the runway or in the air. The one closest to the red strip is the next one. |
+| **5** | **Above the red strip**: on the runway or in the air. There can be several; the one closest to the red strip is the next one. |
 | **6** | **The red strip is the runway.** |
 | **7** | **Below the red strip**: on the ground, moving. |
 | **8** | Pull the corner to change the size. Both lists have one. |
@@ -123,7 +123,7 @@ The strips serve **one runway at a time**: the one that is active in EuroScope.
 |---|---|
 | **1** | Callsign, aircraft type and wake category. Clicking the **type** opens the flight plan. |
 | **2** | Destination and stand. In an arrival it is the origin. Clicking the **destination** opens the flight plan too. |
-| **3** | SID, or **RWY HDG**, and runway. Clicking the **SID** opens the list. In an arrival it is the STAR. |
+| **3** | SID and runway. Clicking the **SID** opens the list. It can say **RWY HDG**, a heading (`HDG 230`) or a point (`DCT EVURA`). In an arrival it is the STAR and in a VFR flight it is the point or the circuit. |
 | **4** | Requested level and squawk. In an arrival it is the cleared level. |
 | **5** | Departure time or **CTOT** and, in the DEP Sequence, the **CLR** button. In an arrival it is the landing time. |
 | **6** | Cell for the letter. Click it and type; the right button clears it. |
@@ -142,11 +142,18 @@ Departures are **blue** and arrivals are **yellow**.
 
 Click the **SID** of a departure, in either list. The list of the SIDs of its runway opens.
 
-![The list that opens when you click the SID](images/rsq-sid.png)
+![The list that opens when you click the SID and, beside it, the one that HDG... opens](images/rsq-sid.png)
 
 - **A SID**: it goes into the flight plan, as in the EuroScope list.
-- **RWY HDG**: the strip says **RWY HDG** instead of the SID, also on the other controllers with the plug-in. In EuroScope the heading of the runway is assigned, for those who do not have it. It goes away when you choose a SID or when the runway changes.
+- **RWY HDG**: the strip says **RWY HDG** instead of the SID, also on the other controllers with the plug-in. In EuroScope the heading of the runway is assigned, for those who do not have it. It goes away when you choose a SID, when the runway changes or when the approach gives another heading or a direct.
+- **HDG...** and **DCT...**: a heading, or a point, for after take-off. The strip says, for example, `HDG 230` or `DCT EVURA` until the aircraft takes off, and it is assigned in EuroScope too. To remove it, open the same list and choose `---`.
 - **Edit route...**: opens the flight plan of EuroScope, where you change the route.
+
+After take-off, with **Radar Labels** and **Routes and Vectors** (or with **LPPC Tools**), the label goes on saying **RWY HDG** and the route is just the line ahead of the runway, with the times.
+
+![A departure with RWY HDG, already in the air](images/rsq-hdg.png)
+
+In a **VFR** flight, that cell shows the first point of the flight plan. Click it to choose **CIRCUIT** or a point, or **Write...** to type it yourself. **AUTO** goes back to the flight plan.
 
 Clicking the **aircraft type** or the **destination** opens the flight plan straight away. With the mouse over them, the route appears on the bottom line of EuroScope.
 
@@ -168,10 +175,28 @@ The plug-in reads the CTOTs of the network from `viff-system.network`, once a mi
 
 1. Set the **PUSH** state in EuroScope, as always, or drag the strip onto the **RWY Sequence**: the **PUSH** state is set for you. The strip goes from one list to the other and takes its letter with it.
 2. With **TAXI**, it stays below the red strip. Drag the strips to put them in the order in which they will leave.
-3. With **LINE UP** or **TAKE OFF**, it goes above the red strip by itself. If you set **TAXI** again, it goes back down.
+3. With **LINE UP** or **TAKE OFF**, it goes above the red strip by itself. The other way round works too: drag it up and it gets **LINE UP**; drag it down and it goes back to **TAXI**.
 4. After take-off, it leaves the list when the approach assumes the flight.
 
+Above the red strip, the departures can have the **T/O** button. Click it when you clear the take-off: it turns green and the state becomes **TAKE OFF**. Another click goes back to **LINE UP**. The button appears by itself where Ground Radar has the runway alerts on (**CBM** on its bar) or with `.LFRVL`.
+
+![A departure cleared for take-off](images/rsq-to.png)
+
+The alerts of Ground Radar use these states. When they are right, **NO TOF CLR** appears only on an aircraft that takes off without a clearance.
+
 A departure that returns to the stand goes back to the **DEP Sequence** 5 seconds later.
+
+### Line up behind
+
+With one aircraft on final and another one waiting, you can already give the **line up behind**. Drag the departure above the red strip and drop it **behind the arrival**, that is, above its strip.
+
+![SAS2812 lines up after TAP1907 has landed](images/rsq-behind.png)
+
+- The strip says **BEHIND** and the state is still **TAXI**.
+- When the arrival has landed and passed the waiting aircraft, or has vacated the runway, that aircraft gets **LINE UP** by itself.
+- If the arrival goes around, the strip still says **BEHIND** and you decide.
+- Behind another departure it is the same: it gets **LINE UP** when the one ahead is already taking off.
+- To line up before the arrival, drop the strip closer to the red one.
 
 ### An arrival
 
@@ -179,7 +204,7 @@ A departure that returns to the stand goes back to the **DEP Sequence** 5 second
 2. When it vacates the runway, drag the strip below the red one.
 3. It leaves by itself 5 seconds after it enters the stand.
 
-To change the **stand**, click it and choose one from the list. The occupied ones say who is there. **AUTO** goes back to the automatic choice and **Write...** lets you type it. Any controller with the lists open can change it.
+To change the **stand**, click it and choose one from the list. The occupied ones say who is there. **AUTO** goes back to the automatic choice and **Write...** lets you type it. Any controller with the plug-in can change it, here or in the menu of Ground Radar, even if another controller has assumed the flight.
 
 The arrivals can also have two buttons: **V**, visual approach, and **L**, cleared to land. They turn green when you switch them on. Type `.LFRVL` to put them there, and again to take them out.
 
@@ -197,7 +222,7 @@ The arrivals can also have two buttons: **V**, visual approach, and **L**, clear
 
 Drag each list by its title bar. Pull the bottom corner: sideways it changes the size of the strips in both lists, downwards it changes how many fit.
 
-When the strips at the bottom do not fit, the red one goes up to make room. If some are still missing, the title bar says how many (for example `+4`). Click it to see the next ones.
+When the strips at the bottom do not fit, the red one goes up to make room; when the ones at the top do not fit, it goes down. If some are still missing, the title bar says how many (for example `+4`). Click it to see the next ones.
 
 ## Commands
 
@@ -208,7 +233,7 @@ When the strips at the bottom do not fit, the red one goes up to make room. If s
 | `.LFRSEQ 90` | Size of the strips of both lists, in per cent (70 to 200). |
 | `.LFRSEQ 6 14` | How many strips fit above and below the red one. |
 | `.LFRDSEQ 12` | How many strips fit in the DEP Sequence (3 to 30). |
-| `.LFRVL` | Puts the **V** and **L** buttons on the arrivals, or takes them out. |
+| `.LFRVL` | Puts the **V** and **L** buttons on the arrivals and **T/O** on the departures, or takes them out. |
 | `.LFRFINAL 10` | Up to what distance, in NM, arrivals on final enter by themselves. With 0, they enter only when the tower assumes them. |
 | `.LFRSYNC` | Switches the sharing with the other controllers on or off. |
 | `.LFRTIDY` | Arranges the windows of the ground radar so that they do not cover the map or each other. |
@@ -227,7 +252,7 @@ When more than one controller of the airport has the plug-in, each one moves onl
 
 A position without the plug-in, or with the lists closed, does not count: in that case, GND can also take the arrivals down.
 
-What one changes by hand in the two lists appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **RWY HDG**, **V** and **L**. Whoever connects later receives everything.
+What one changes by hand in the two lists appears on the others in 1 to 3 seconds: the order, the removed strips, the letter, the stand, **RWY HDG**, the heading or the point, **V**, **L** and **T/O**. Whoever connects later receives everything.
 
 The clearance, the SID, the runway, the squawk and the **PUSH**, **TAXI** and **LINE UP** states are the ones of EuroScope: every controller sees them, with or without the plug-in.
 

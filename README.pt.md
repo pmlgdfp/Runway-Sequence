@@ -110,7 +110,7 @@ As fitas servem **uma pista de cada vez**: a que estiver ativa no EuroScope.
 | **2** | **CTOT**, no lugar da hora de saída. A cor diz se está na hora. |
 | **3** | **CLR**: clica quando dás a autorização. Fica verde. |
 | **4** | Casa para uma letra tua, por exemplo o lado do push ou o caminho do taxi (`E`, `W`). |
-| **5** | **Por cima da vermelha**: na pista ou no ar. A que está mais perto da vermelha é a próxima. |
+| **5** | **Por cima da vermelha**: na pista ou no ar. Podem estar lá várias; a que está mais perto da vermelha é a próxima. |
 | **6** | **A fita vermelha é a pista.** |
 | **7** | **Por baixo da vermelha**: no chão, a mexer. |
 | **8** | Puxa o canto para mudar o tamanho. As duas listas têm um. |
@@ -123,7 +123,7 @@ As fitas servem **uma pista de cada vez**: a que estiver ativa no EuroScope.
 |---|---|
 | **1** | Indicativo, tipo de avião e esteira. Clicar no **tipo** abre o plano de voo. |
 | **2** | Destino e stand. Numa chegada é a origem. Clicar no **destino** também abre o plano de voo. |
-| **3** | SID, ou **RWY HDG**, e pista. Clicar na **SID** abre a lista. Numa chegada é a STAR. |
+| **3** | SID e pista. Clicar na **SID** abre a lista. Pode dizer **RWY HDG**, uma proa (`HDG 230`) ou um ponto (`DCT EVURA`). Numa chegada é a STAR e num VFR é o ponto ou o circuito. |
 | **4** | Nível pedido e squawk. Numa chegada é o nível autorizado. |
 | **5** | Hora de saída ou **CTOT** e, na DEP Sequence, o botão **CLR**. Numa chegada é a hora a que aterra. |
 | **6** | Casa para a letra. Clica nela e escreve; o botão direito apaga. |
@@ -142,11 +142,18 @@ As partidas são **azuis** e as chegadas **amarelas**.
 
 Clica na **SID** de uma partida, em qualquer das listas. Abre a lista das SIDs da pista dela.
 
-![A lista que abre ao clicar na SID](images/rsq-sid.png)
+![A lista que abre ao clicar na SID e, ao lado, a que abre com HDG...](images/rsq-sid.png)
 
 - **Uma SID**: fica no plano de voo, como na lista do EuroScope.
-- **RWY HDG**: a fita passa a dizer **RWY HDG** em vez da SID, também nos outros controladores com o plugin. No EuroScope fica dada a proa da pista, para quem não o tem. Sai quando escolheres uma SID ou quando mudar a pista.
+- **RWY HDG**: a fita passa a dizer **RWY HDG** em vez da SID, também nos outros controladores com o plugin. No EuroScope fica dada a proa da pista, para quem não o tem. Sai quando escolheres uma SID, quando mudar a pista ou quando a aproximação der outra proa ou um direto.
+- **HDG...** e **DCT...**: uma proa, ou um ponto, para depois de descolar. A fita diz, por exemplo, `HDG 230` ou `DCT EVURA` até o avião descolar, e fica também dado no EuroScope. Para tirar, abre a mesma lista e escolhe `---`.
 - **Edit route...**: abre o plano de voo do EuroScope, onde mudas a rota.
+
+Depois de descolar, com as **Radar Labels** e as **Routes and Vectors** (ou com o **LPPC Tools**), a etiqueta continua a dizer **RWY HDG** e a rota é só a linha em frente à pista, com as horas.
+
+![Uma partida com RWY HDG, já no ar](images/rsq-hdg.png)
+
+Num voo **VFR**, essa casa diz o primeiro ponto do plano de voo. Clica nela para escolher **CIRCUIT** ou um ponto, ou **Write...** para escreveres tu. **AUTO** volta ao plano de voo.
 
 Clicar no **tipo de avião** ou no **destino** abre logo o plano de voo. Com o rato por cima, a rota aparece na linha de baixo do EuroScope.
 
@@ -168,10 +175,28 @@ O plugin lê os CTOT da rede em `viff-system.network`, uma vez por minuto, enqua
 
 1. Põe o estado **PUSH** no EuroScope, como sempre, ou arrasta a fita para cima da **RWY Sequence**: fica com o **PUSH** posto. A fita passa de uma lista para a outra e leva a letra com ela.
 2. Com **TAXI**, continua por baixo da vermelha. Arrasta as fitas para as pôr pela ordem em que vão sair.
-3. Com **LINE UP** ou **TAKE OFF**, passa sozinha para cima da vermelha. Se voltares a pôr **TAXI**, desce outra vez.
+3. Com **LINE UP** ou **TAKE OFF**, passa sozinha para cima da vermelha. Ao contrário também dá: arrasta-a para cima e fica com o **LINE UP**; para baixo, volta ao **TAXI**.
 4. Depois de descolar, sai da lista quando a aproximação assume o voo.
 
+Por cima da vermelha, as partidas podem ter o botão **T/O**. Clica nele quando autorizas a descolagem: fica verde e o estado passa a **TAKE OFF**. Outro clique volta a **LINE UP**. O botão aparece sozinho onde o Ground Radar tem os avisos de pista ligados (**CBM** na barra dele) ou com `.LFRVL`.
+
+![Uma partida com a descolagem autorizada](images/rsq-to.png)
+
+Os avisos do Ground Radar usam estes estados. Com eles certos, **NO TOF CLR** só aparece em quem descola sem autorização.
+
 Uma partida que volta ao stand regressa à **DEP Sequence** 5 segundos depois.
+
+### Alinhar atrás de outro
+
+Com um avião na final e outro à espera, podes já dar o **line up behind**. Arrasta a partida para cima da vermelha e larga-a **atrás da chegada**, ou seja, por cima da fita dela.
+
+![SAS2812 alinha depois de TAP1907 pousar](images/rsq-behind.png)
+
+- A fita diz **BEHIND** e o estado continua **TAXI**.
+- Quando a chegada pousa e passa pelo avião que espera, ou livra a pista, ele fica com o **LINE UP** sozinho.
+- Se a chegada borregar, a fita continua com **BEHIND** e és tu que decides.
+- Atrás de outra partida é igual: fica com o **LINE UP** quando a da frente já vai a descolar.
+- Para alinhar antes da chegada, larga a fita mais perto da vermelha.
 
 ### Uma chegada
 
@@ -179,7 +204,7 @@ Uma partida que volta ao stand regressa à **DEP Sequence** 5 segundos depois.
 2. Quando livrar a pista, arrasta a fita para baixo da vermelha.
 3. Sai sozinha 5 segundos depois de entrar no stand.
 
-Para mudar a **stand**, clica nela e escolhe uma na lista. As ocupadas dizem quem lá está. **AUTO** volta à escolha automática e **Write...** deixa escrever. Qualquer controlador com as listas abertas a pode mudar.
+Para mudar a **stand**, clica nela e escolhe uma na lista. As ocupadas dizem quem lá está. **AUTO** volta à escolha automática e **Write...** deixa escrever. Qualquer controlador com o plugin a pode mudar, aqui ou no menu do Ground Radar, mesmo que o voo esteja assumido por outro.
 
 As chegadas também podem ter dois botões: **V**, aproximação visual, e **L**, autorizado a aterrar. Ficam verdes quando os ligas. Escreve `.LFRVL` para os pores, e outra vez para os tirares.
 
@@ -197,7 +222,7 @@ As chegadas também podem ter dois botões: **V**, aproximação visual, e **L**
 
 Arrasta cada lista pela barra do título. Puxa o canto de baixo: para o lado muda o tamanho das fitas nas duas listas, para baixo muda quantas cabem.
 
-Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço. Se mesmo assim faltarem, aparece no título quantas são (por exemplo `+4`). Clica aí para ver as seguintes.
+Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço; quando não cabem as de cima, desce. Se mesmo assim faltarem, aparece no título quantas são (por exemplo `+4`). Clica aí para ver as seguintes.
 
 ## Comandos
 
@@ -208,7 +233,7 @@ Quando as fitas de baixo não cabem, a vermelha sobe para lhes dar espaço. Se m
 | `.LFRSEQ 90` | Tamanho das fitas das duas listas, em percentagem (70 a 200). |
 | `.LFRSEQ 6 14` | Quantas fitas cabem por cima e por baixo da vermelha. |
 | `.LFRDSEQ 12` | Quantas fitas cabem na DEP Sequence (3 a 30). |
-| `.LFRVL` | Põe ou tira os botões **V** e **L** nas chegadas. |
+| `.LFRVL` | Põe ou tira os botões **V** e **L** nas chegadas e **T/O** nas partidas. |
 | `.LFRFINAL 10` | Até que distância, em NM, as chegadas entram sozinhas na final. Com 0, só entram quando a torre assume. |
 | `.LFRSYNC` | Liga ou desliga a partilha com os outros controladores. |
 | `.LFRTIDY` | Arruma as janelas do radar de solo sem taparem o mapa nem umas às outras. |
@@ -227,7 +252,7 @@ Quando há mais do que um controlador do aeroporto com o plugin, cada um só mex
 
 Uma posição sem o plugin, ou com as listas fechadas, não conta: nesse caso, a GND também pode tirar as chegadas de cima.
 
-O que um muda à mão nas duas listas aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **RWY HDG**, **V** e **L**. Quem se liga mais tarde recebe tudo.
+O que um muda à mão nas duas listas aparece nos outros em 1 a 3 segundos: a ordem, as fitas tiradas, a letra, a stand, **RWY HDG**, a proa ou o ponto, **V**, **L** e **T/O**. Quem se liga mais tarde recebe tudo.
 
 A autorização, a SID, a pista, o squawk e os estados **PUSH**, **TAXI** e **LINE UP** são os do EuroScope: todos os controladores os veem, com ou sem o plugin.
 
